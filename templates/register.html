@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center">
+        <h2>Create Account</h2>
+        <p class="subtitle">Set up your 4FA Security</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form id="registerForm" method="POST" action="{{ url_for('main.register') }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" class="form-control" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email (for OTP)</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        
+        <div class="form-group text-center">
+            <label>Face Registration</label>
+            <p class="subtitle" style="margin-bottom: 10px; font-size: 12px;">Please look at the camera to register your face.</p>
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+            <input type="hidden" name="face_image" id="face_image" required>
+            <button type="button" id="captureBtn" class="btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); margin-bottom: 10px;">Capture Face</button>
+            <p id="captureStatus" style="color: #10b981; display: none; font-size: 14px; font-weight: 500;">Face captured successfully!</p>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn" disabled>Register</button>
+    </form>
+    
+    <div class="text-center" style="margin-top: 20px;">
+        <p class="subtitle" style="margin-bottom: 0;">Already have an account? <a href="{{ url_for('main.login') }}" class="link">Login here</a></p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}

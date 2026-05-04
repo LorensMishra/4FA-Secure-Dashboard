@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container dashboard-container">
+    <div class="text-center">
+        <h2>Secure Dashboard</h2>
+        <p class="subtitle">Authentication Successful!</p>
+        
+        <div class="status-badge" style="margin-bottom: 20px;">
+            <i class="fas fa-shield-check"></i> Security Level: 4FA Verified
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert" style="background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.3); color: #fcd34d;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <h3 style="margin-top: 20px;">Welcome, {{ current_user.username }}!</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">You have successfully passed all 4 security factors.</p>
+
+        <div class="factor-list">
+            <div class="factor-item" style="border-color: #10b981;">
+                <i class="fas fa-key" style="color: #10b981;"></i>
+                <h4 style="font-size: 16px;">Factor 1</h4>
+                <p style="font-size: 13px; color: var(--text-muted);">Password Verified</p>
+            </div>
+            
+            <div class="factor-item" style="border-color: #3b82f6;">
+                <i class="fas fa-envelope-open-text" style="color: #3b82f6;"></i>
+                <h4 style="font-size: 16px;">Factor 2</h4>
+                <p style="font-size: 13px; color: var(--text-muted);">Email OTP Verified</p>
+            </div>
+            
+            <div class="factor-item" style="border-color: #8b5cf6;">
+                <i class="fas fa-user-check" style="color: #8b5cf6;"></i>
+                <h4 style="font-size: 16px;">Factor 3</h4>
+                <p style="font-size: 13px; color: var(--text-muted);">Face Matched</p>
+            </div>
+            
+            <div class="factor-item" style="border-color: #f59e0b;">
+                <i class="fas fa-map-marker-alt" style="color: #f59e0b;"></i>
+                <h4 style="font-size: 16px;">Factor 4</h4>
+                <p style="font-size: 13px; color: var(--text-muted);">Location Validated</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <a href="{{ url_for('main.logout') }}" class="btn-primary" style="background: linear-gradient(135deg, #ef4444, #dc2626); text-decoration: none; display: inline-block; padding: 12px 30px; width: auto;">
+                Logout <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

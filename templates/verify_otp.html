@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center">
+        <h2>OTP Verification</h2>
+        <p class="subtitle">Step 2: Enter the 6-digit code sent to your email.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="alert alert-info text-center" style="margin-bottom: 30px;">
+        <i class="fas fa-envelope-open-text" style="font-size: 24px; display: block; margin-bottom: 10px;"></i>
+        An OTP has been sent to your registered email.
+    </div>
+
+    <form method="POST" action="{{ url_for('main.verify_otp') }}">
+        <div class="form-group text-center">
+            <input type="text" class="form-control" id="otp" name="otp" required 
+                   placeholder="------" style="text-align: center; font-size: 24px; letter-spacing: 10px; font-weight: bold;" maxlength="6" pattern="\d{6}">
+        </div>
+        <button type="submit" class="btn-primary">Verify OTP <i class="fas fa-check-circle"></i></button>
+    </form>
+</div>
+{% endblock %}

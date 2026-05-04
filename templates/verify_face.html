@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center">
+        <h2>Facial Verification</h2>
+        <p class="subtitle">Step 3 & 4: Face Recognition & IP Validation</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form id="verifyFaceForm" action="{{ url_for('main.verify_face_route') }}" method="POST">
+        <div class="form-group text-center">
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+            <p class="subtitle" style="font-size: 13px;">Please position your face within the frame and click verify.</p>
+            <input type="hidden" name="face_image" id="face_image">
+        </div>
+        
+        <button type="submit" class="btn-primary">Verify Identity <i class="fas fa-fingerprint"></i></button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}
